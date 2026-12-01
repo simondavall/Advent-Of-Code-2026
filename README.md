@@ -1,0 +1,55 @@
+# Advent-Of-Code-2026
+Complete solutions for Advent Of Code 2026 written using C# with .net11.0
+
+### Execute an individual day with JIT compilation ###
+
+Each solution is written as a file-based C# app, and can be executed independently.
+For example to execute Day01 against the sample.txt and input.txt files:
+
+```bash
+cd .\Day01
+dotnet run .\Solution.cs sample.txt input.txt 
+```
+This will execute using JIT, which will have more overhead than Native AOT compilation.
+
+### Compile to Native AOT ###
+To compile all projects, execute:
+
+```bash
+dotnet run NativeAotPublish.cs
+```
+
+in the root directory.
+This produces a Native AOT compilation of each day's solution in an 'out' folder for each day. This executes significantly faster than the JIT equivalent.
+
+### Execute an individual day with Native AOT compilation ###
+
+See `Compile to Native AOT`
+To execute the Native AOT solution for a single day, navigate to the day's folder and run the following:
+
+For Windows:
+```bash
+cd Day01
+.\out\Solution.exe sample.txt input.txt
+```
+For Linux:
+```bash
+cd Day01
+.out\Solution sample.txt input.txt
+```
+
+List the files that you want to execute the solution for. Only use input.txt to find the solution for that file only.
+
+### Execute every solution ###
+
+Make sure all solutions are compiled to Native AOT. See `Compile to Native AOT`
+
+To run all solutions execute the following from the root directory:
+
+```bash
+dotnet run .\Aoc.cs
+```
+
+# All results with execution timings #
+
+##### To be inserted here #####
