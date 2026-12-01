@@ -18,10 +18,26 @@ public static class VarDump
     Console.WriteLine();
   }
 
+  /// <summary>
+  /// Specify Params for output formatting
+  /// </summary>
+  /// <param name="arr"></param>
+  /// <param name="p"></param>
   public static void Dump(char[][] arr, params Params[] p){
     DumpNonNumeric(arr, p); //calling with type:char
   }
 
+  public static void Dump<TKey, TValue>(Dictionary<TKey, TValue> dict) where TKey : notnull
+  {
+    Console.Write("[");
+    foreach (var kv in dict)
+    {
+      Console.Write($"{{ {kv.Key}, {kv.Value} }}, ");
+    }
+    Console.Write("\b\b]\n");
+    Console.WriteLine();
+  }
+  
   private static void DumpNonNumeric<T>(T[][] arr, params Params[] p)
   {
     var len = arr.Length;

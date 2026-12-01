@@ -3,6 +3,7 @@ aoc
 playground
 bin
 obj
+out
 .idea
 *.user
 .leaderboard
