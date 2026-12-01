@@ -36,13 +36,30 @@ internal abstract class Solution : AocBase
             ref var count = ref CollectionsMarshal.GetValueRefOrAddDefault(dict, code, out _);
             count++;
         }
+
+        (int code, int count) first = default;
+        (int code, int count) second = default;
+        (int code, int count) third = default;
         
-        var topThreeCodes = dict
-            .OrderByDescending(x => x.Value)
-            .Take(3)
-            .Select(x => x.Key);
+        foreach (var (code, count) in dict) {
+            if (count < third.count)
+                continue;
+            
+            if (count > first.count) {
+                third = second;
+                second = first;
+                first = (code, count);
+            }
+            else if (count > second.count) {
+                third = second;
+                second = (code, count);
+            }
+            else if (count > third.count) {
+                third = (code, count);
+            }
+        }
         
-        return topThreeCodes.Aggregate<int, long>(1, (current, n) => current * n);
+        return first.code * second.code * third.code;
     }
 
     private static Result PartTwo(string input)
@@ -55,11 +72,28 @@ internal abstract class Solution : AocBase
             count++;
         }
 
-        var bottomThreeCodes = dict
-            .OrderBy(x => x.Value)
-            .Take(3)
-            .Select(x => x.Key);
+        (int code, int count) first = (int.MaxValue, int.MaxValue);
+        (int code, int count) second = (int.MaxValue, int.MaxValue);
+        (int code, int count) third = (int.MaxValue, int.MaxValue);
         
-        return bottomThreeCodes.Aggregate<int, long>(1, (current, n) => current * n);
+        foreach (var (code, count) in dict) {
+            if (count > third.count)
+                continue;
+            
+            if (count < first.count) {
+                third = second;
+                second = first;
+                first = (code, count);
+            }
+            else if (count < second.count) {
+                third = second;
+                second = (code, count);
+            }
+            else if (count < third.count) {
+                third = (code, count);
+            }
+        }
+        
+        return first.code * second.code * third.code;
     }
 }
