@@ -18,6 +18,7 @@ internal static class Aoc
     {
         var stopwatch = Stopwatch.StartNew();
         var count = 0;
+        var success = 0;
         List<int> failed = [];
 
         var baseWorkingDirectory = Directory.GetCurrentDirectory();
@@ -26,8 +27,6 @@ internal static class Aoc
         {
             if (!Directory.Exists($@"{baseWorkingDirectory}\{day}\out"))
                 continue;
-            
-            Console.WriteLine(day);
             
             var startInfo = new ProcessStartInfo
             {
@@ -58,24 +57,22 @@ internal static class Aoc
                 Console.WriteLine("Oops. Failed!!!");
                 Console.WriteLine(errorTask);
             }
-            else
-            {
+            else {
+                success++;
                 Console.WriteLine(outputTask);
                 Console.WriteLine("Great Success!!!");
             }
 
             Console.WriteLine();
         }
-
-        Console.WriteLine();
-
+        
         stopwatch.Stop();
         Console.WriteLine($"All solutions ran in (ms): {stopwatch.Elapsed.TotalMilliseconds}");
 
         if (failed.Count > 0)
             Console.Write($"Incorrect results found for {failed.Count}/{count} solutions.");
         else
-            Console.Write($"{count}/{count} solutions passed successfully!.");
+            Console.Write($"{success}/{count} solutions passed successfully!.");
     }
 
     private static IEnumerable<string> ToString(this IEnumerable<int> list, string format)

@@ -52,4 +52,25 @@ dotnet run .\Aoc.cs
 
 # All results with execution timings #
 
-##### To be inserted here #####
+## Day 1: Dusty Shed ##
+https://adventofcode.com/2026/day/1
+
+File: .\input.txt
+
+Part 1 Result: 182499840 in 0.283ms\
+Part 2 Result: 138043584 in 0.1339ms
+
+Great Success!!!
+
+## Day 2: Fulminating Farmland ##
+https://adventofcode.com/2026/day/2
+
+File: .\input.txt
+
+Part 1 Result: 3798 in 0.0229ms\
+Part 2 Result: 6313 in 0.1156ms
+
+Great Success!!!
+
+All solutions ran in (ms): 53.2866
+2/2 solutions passed successfully!.
