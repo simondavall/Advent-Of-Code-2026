@@ -1,4 +1,6 @@
-﻿namespace AocHelper;
+﻿using System.Collections.Generic;
+
+namespace AocHelper;
 
 public static class Sort
 {
@@ -16,16 +18,21 @@ public static class Sort
         return str;
     }
 
-
-    private static void Quicksort(Span<char> list, int low, int high)
+    private static string Quicksort(this string str, IComparer<char> comparer)
     {
-        if (low > high)
-            return;
-
-        var middle = Split(list, low, high);
-        Quicksort(list, low, middle - 1);
-        Quicksort(list, middle + 1, high);
+        Quicksort(GetSpan(str), 0, str.Length - 1, comparer);
+        return str;
     }
+
+    // private static void Quicksort(Span<char> list, int low, int high)
+    // {
+    //     if (low > high)
+    //         return;
+    //
+    //     var middle = Split(list, low, high);
+    //     Quicksort(list, low, middle - 1);
+    //     Quicksort(list, middle + 1, high);
+    // }
     
     /// <summary>
     /// Standard quicksort
@@ -43,6 +50,17 @@ public static class Sort
         Quicksort(list, middle + 1, high);
     }
     
+    public static void Quicksort<T>(Span<T> list, int low, int high, IComparer<T> comparer)
+    {
+        if (low > high)
+            return;
+
+        var middle = Split(list, low, high, comparer);
+        Quicksort(list, low, middle - 1, comparer);
+        Quicksort(list, middle + 1, high, comparer);
+    }
+
+    
     private static int Split<T>(Span<T> list, int low, int high) where T : IComparable<T>
     {
         var partElement = list[low];
@@ -55,6 +73,28 @@ public static class Sort
             list[low++] = list[high];
 
             while(low < high && list[low].CompareTo(partElement) == 1)
+                low++;
+            if (low >= high)
+                break;
+            list[high--] = list[low];
+        }
+
+        list[high] = partElement;
+        return high;
+    }
+    
+    private static int Split<T>(Span<T> list, int low, int high, IComparer<T> comparer)
+    {
+        var partElement = list[low];
+
+        while(true){
+            while (low < high && comparer.Compare(partElement, list[high]) == 1)
+                high--;
+            if (low >= high)
+                break;
+            list[low++] = list[high];
+
+            while(low < high && comparer.Compare(list[low], partElement) == 1)
                 low++;
             if (low >= high)
                 break;

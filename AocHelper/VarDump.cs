@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Numerics;
 
 namespace AocHelper;
@@ -33,6 +34,17 @@ public static class VarDump
     foreach (var kv in dict)
     {
       Console.Write($"{{ {kv.Key}, {kv.Value} }}, ");
+    }
+    Console.Write("\b\b]\n");
+    Console.WriteLine();
+  }
+  
+  public static void Dump<TElement, TPriority>(PriorityQueue<TElement, TPriority> q) where TElement : notnull
+  {
+    Console.Write("[");
+    foreach (var (element, priority) in q.UnorderedItems)
+    {
+      Console.Write($"{{ {element}, {priority} }}, ");
     }
     Console.Write("\b\b]\n");
     Console.WriteLine();
