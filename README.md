@@ -22,6 +22,14 @@ dotnet run NativeAotPublish.cs
 in the root directory.
 This produces a Native AOT compilation of each day's solution in an 'out' folder for each day. This executes significantly faster than the JIT equivalent.
 
+To compile specific days' solutions, add the days as params to the command.
+For example, to compile days 2 and 3 use:
+
+```bash
+dotnet run NativeAotPublish.cs Day02 Day03
+```
+This will only compile/recompile Day02 and Day03
+
 ### Execute an individual day with Native AOT compilation ###
 
 See `Compile to Native AOT`
