@@ -55,3 +55,10 @@ indent_nested_for_stmt = true
 indent_nested_while_stmt = true
 indent_nested_foreach_stmt = true
 
+# hints and suggestions
+## Prevent conversion of array to Collection Expression
+resharper_use_collection_expression_highlighting = none
+dotnet_style_prefer_collection_expression = false
+## Prevent conversion of loops to LINQ
+resharper_loop_can_be_converted_to_query_highlighting = none
+resharper_loop_can_be_partly_converted_to_query_highlighting = none
