@@ -58,6 +58,8 @@ To run all solutions execute the following from the root directory:
 dotnet run .\Aoc.cs
 ```
 
+**Note:** All txt files used for input have '\n' as line endings, not '\r\n'. If you have different the solutions will not work, and code changes for file parsing will need to be changed.
+
 # All results with execution timings #
 
 ## Day 1: Dusty Shed ##
