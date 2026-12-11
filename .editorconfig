@@ -8,6 +8,7 @@ brace_style = end_of_line
 type_declaration_braces = next_line
 invocable_declaration_braces = next_line
 braces_for_ifelse = not_required
+new_line_before_else = false
 
 sort_usings_with_system_first = true
 
@@ -65,3 +66,10 @@ resharper_loop_can_be_partly_converted_to_query_highlighting = none
 ## Prevent conversion of foreach loops to LINQ
 resharper_foreach_can_be_partly_converted_to_query_using_another_get_enumerator_highlighting = none
 resharper_foreach_can_be_converted_to_query_using_another_get_enumerator_highlighting = none
+## Prevent use of var suggestion if type is not apparent
+csharp_style_var_for_built_in_types = false:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+resharper_csharp_for_built_in_types = use_explicit_type
+resharper_csharp_for_simple_types = use_var_when_evident
+resharper_csharp_for_other_types = use_var_when_evident
