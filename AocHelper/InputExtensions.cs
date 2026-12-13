@@ -40,6 +40,24 @@ public static class InputExtensions
       charArray[y] = array[y].ToCharArray();
     return charArray;
   }
+  
+  public static char[][] ToGrid(this string[] str)
+  {
+    var height = str.Length;
+    var width = str[0].Length;
+
+    var grid = new char[height][];
+    for (int r = 0; r < height; r++) {
+      grid[r] = new char[width];
+      for (int c = 0; c < width; c++)
+      {
+        var val = str[r][c];
+        grid[r][c] = val;
+      }
+    }
+
+    return grid;
+  }
 
   public static (T first, T second) ToTuplePair<T>(this T[] array)
   {
