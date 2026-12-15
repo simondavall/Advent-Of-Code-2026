@@ -9,12 +9,28 @@ public static class DictionaryExt
         where TKey : notnull 
         where TCollection : ICollection<TValue>, new()
     {
-        ref var collection = ref CollectionsMarshal.GetValueRefOrAddDefault(dictionary, key, out var exists);
+        ref var collection = ref CollectionsMarshal.GetValueRefOrAddDefault(dictionary, key, out bool exists);
         
         if (!exists || collection is null)
             collection = new TCollection { value };
         else
             collection.Add(value);
+    }
+    
+    /// <summary>
+    /// Used to increment an integer counter in a dictionary.
+    /// Define the dictionary like this:
+    ///     private static Dictionary<TKey, int> dict = [];
+    /// and increment using:
+    ///     dict.FastIncrement(key);
+    /// </summary>
+    /// <param name="dictionary"></param>
+    /// <param name="key"></param>
+    /// <typeparam name="TKey"></typeparam>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void FastIncrement<TKey>(this Dictionary<TKey, int> dictionary, TKey key) where TKey : notnull
+    {
+        CollectionsMarshal.GetValueRefOrAddDefault(dictionary, key, out _)++;
     }
     
     /// <summary>
@@ -44,5 +60,19 @@ public static class DictionaryExt
         }
 
         return false;
+    }
+    
+    public static void CopyFrom<TKey, TValue>(this Dictionary<TKey, TValue> destination, Dictionary<TKey, TValue> source)
+        where TKey : notnull
+    {
+        if (ReferenceEquals(destination, source))
+            return;
+
+        destination.Clear();
+        destination.EnsureCapacity(source.Count);
+
+        foreach (var pair in source) {
+            destination.Add(pair.Key, pair.Value);
+        }
     }
 }
