@@ -17,6 +17,26 @@ public class DictionaryPoolPolicy<TKey, TValue> : PooledObjectPolicy<Dictionary<
     }
 }
 
+// Usage 
+// private static readonly DefaultObjectPool<Dictionary<(int r, int c), char>>  Pool = new (
+//     new DictionaryPoolPolicy<(int r, int c), char>(),
+//     maximumRetained: 10000
+// );
+// 
+// and then
+//
+// var dict = Pool.Get();
+//
+// try
+// {
+//     dict[key] = values;
+//     do other database stuff
+// }
+// finally
+// {
+//     Pool.Return(dict);
+// }
+
 public static class DictionaryPool<TKey, TValue>
     where TKey : notnull
 {
