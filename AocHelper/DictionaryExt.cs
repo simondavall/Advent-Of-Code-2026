@@ -18,6 +18,30 @@ public static class DictionaryExt
     }
     
     /// <summary>
+    /// Try adding a value to the dictionary. If it fails it returns 'false' and returns the current value in the out parameter.
+    /// If it succeeds it just returns 'true' and the out parameter contains the value just added.
+    /// </summary>
+    /// <param name="dictionary"></param>
+    /// <param name="key"></param>
+    /// <param name="value"></param>
+    /// <param name="currentValue"></param>
+    /// <typeparam name="TKey"></typeparam>
+    /// <typeparam name="TValue"></typeparam>
+    /// <returns></returns>
+    public static bool TryFastAdd<TKey, TValue>(this Dictionary<TKey, TValue> dictionary, TKey key, TValue value, out TValue currentValue)
+        where TKey : notnull
+    {
+        ref var refValue = ref CollectionsMarshal.GetValueRefOrAddDefault(dictionary, key, out bool exists);
+
+        if (!exists)
+            refValue = value;
+
+        currentValue = refValue!;
+
+        return !exists;
+    }
+    
+    /// <summary>
     /// Used to increment an integer counter in a dictionary.
     /// Define the dictionary like this:
     ///     private static Dictionary<TKey, int> dict = [];
