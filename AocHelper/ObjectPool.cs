@@ -17,6 +17,21 @@ public class DictionaryPoolPolicy<TKey, TValue> : PooledObjectPolicy<Dictionary<
     }
 }
 
+public class HashSetPoolPolicy<TKey> : PooledObjectPolicy<HashSet<TKey>>
+    where TKey : notnull
+{
+    public override HashSet<TKey> Create()
+    {
+        return new HashSet<TKey>();
+    }
+
+    public override bool Return(HashSet<TKey> hashSet)
+    {
+        hashSet.Clear();
+        return true;
+    }
+}
+
 // Usage 
 // private static readonly DefaultObjectPool<Dictionary<(int r, int c), char>>  Pool = new (
 //     new DictionaryPoolPolicy<(int r, int c), char>(),

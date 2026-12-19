@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 
 namespace AocHelper;
 
@@ -40,14 +41,17 @@ public static class Sort
     /// <param name="list">List of items to sort. Must have IComparable</param>
     /// <param name="low"></param>
     /// <param name="high"></param>
-    public static void Quicksort<T>(Span<T> list, int low, int high) where T : IComparable<T>
+    public static int Quicksort<T>(Span<T> list, int low, int high) where T : IComparable<T>
     {
+        var sortingCost = 0;
         if (low > high)
-            return;
+            return sortingCost;
 
-        var middle = Split(list, low, high);
-        Quicksort(list, low, middle - 1);
-        Quicksort(list, middle + 1, high);
+        (int middle, int cost) = Split(list, low, high);
+        sortingCost += cost;
+        sortingCost += Quicksort(list, low, middle - 1);
+        sortingCost += Quicksort(list, middle + 1, high);
+        return sortingCost;
     }
     
     public static void Quicksort<T>(Span<T> list, int low, int high, IComparer<T> comparer)
@@ -61,8 +65,9 @@ public static class Sort
     }
 
     
-    private static int Split<T>(Span<T> list, int low, int high) where T : IComparable<T>
+    private static (int middle, int cost) Split<T>(Span<T> list, int low, int high) where T : IComparable<T>
     {
+        var counter = 0;
         var partElement = list[low];
 
         while(true){
@@ -71,16 +76,18 @@ public static class Sort
             if (low >= high)
                 break;
             list[low++] = list[high];
+            counter++;
 
             while(low < high && list[low].CompareTo(partElement) == 1)
                 low++;
             if (low >= high)
                 break;
             list[high--] = list[low];
+            counter++;
         }
 
         list[high] = partElement;
-        return high;
+        return (high, counter);
     }
     
     private static int Split<T>(Span<T> list, int low, int high, IComparer<T> comparer)
@@ -117,5 +124,24 @@ public static class Sort
         
         fixed (char* strPtr = &str.AsSpan()[0])
             return new Span<char>(strPtr, str.Length);
+    }
+    
+    public static long InsertionSort<T>(Span<T> array) where T : IComparable<T>
+    {
+        long counter = 0;
+        for (int i = 1; i < array.Length; i++) {
+            var key = array[i];
+            var j = i - 1;
+
+            while (j >= 0 && array[j].CompareTo(key) > 0) {
+                array[j + 1] = array[j];
+                counter++;
+                j--;
+            }
+
+            array[j + 1] = key;
+        }
+
+        return counter;
     }
 }

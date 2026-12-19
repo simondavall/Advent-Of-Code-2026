@@ -1,0 +1,35 @@
+﻿Instruction 1 out of 12 current item count 1
+[2385]
+
+Instruction 2 out of 12 current item count 1
+[2385, 2384]
+
+Instruction 3 out of 12 current item count 2
+[2385, 2384]
+
+Instruction 4 out of 12 current item count 2
+[2385, 2384, 2380, 2381]
+
+Instruction 5 out of 12 current item count 4
+[2380, 2384, 2383]
+
+Instruction 6 out of 12 current item count 3
+[2380, 2384, 2383, 2393, 2389, 2390]
+
+Instruction 7 out of 12 current item count 6
+[1557, 1553, 1554, 1544, 1548, 1547]
+
+Instruction 8 out of 12 current item count 6
+[1553, 1554, 1544, 1548, 1547, 1565, 1561, 1562, 1556, 1555]
+
+Instruction 9 out of 12 current item count 10
+[1040, 1041, 1031, 1035, 1034, 1052, 1048, 1049, 1043, 1042]
+
+Instruction 10 out of 12 current item count 10
+[1040, 1041, 1031, 1035, 1034, 1052, 1048, 1049, 1043, 1042, 1069, 1068, 1078, 1074, 1075, 1057, 1061, 1060, 1066, 1067]
+
+Instruction 11 out of 12 current item count 20
+[498, 497, 507, 503, 504, 486, 490, 489, 495, 496, 469, 470, 460, 464, 463, 481, 477, 478, 472, 471]
+
+Instruction 12 out of 12 current item count 20
+[498, 497, 507, 503, 504, 486, 490, 489, 495, 496, 469, 470, 460, 464, 463, 481, 477, 478, 472, 471, 450, 449, 459, 455, 456, 438, 442, 441, 447, 448, 421, 422, 412, 416, 415, 433, 429, 430, 424, 423]
