@@ -9,8 +9,8 @@ namespace Aoc.Day04;
 internal abstract class Solution : AocBase
 {
     private static readonly AocArgs AocArgs = new() {
-        Title = "\n## Day 0: Change the title ##",
-        AdventOfCode = "https://adventofcode.com/2026/day/0",
+        Title = "\n## Day 4: Perilous Pier ##",
+        AdventOfCode = "https://adventofcode.com/2026/day/4",
         ExpectedPartOne = 7909,
         ExpectedPartTwo = 1989
     };

@@ -1,6 +1,8 @@
 # Advent-Of-Code-2026
 Complete solutions for Advent Of Code 2026 written using C# with .net11.0
 
+<img src="./Assets/Aoc2026.png" alt="The machines buttons!!" width="600" />
+
 ### Execute an individual day with JIT compilation ###
 
 Each solution is written as a file-based C# app, and can be executed independently.
