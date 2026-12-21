@@ -6,7 +6,6 @@
 using System.Diagnostics;
 using System.Numerics;
 using AocHelper;
-using Debugger = AocHelper.Debugger;
 
 namespace Aoc.Day07;
 
@@ -16,7 +15,7 @@ internal abstract class Solution : AocBase
         Title = "\n## Day 7: Lava Flows ##",
         AdventOfCode = "https://adventofcode.com/2026/day/7",
         ExpectedPartOne = "17803,19883",
-        ExpectedPartTwo = 0
+        ExpectedPartTwo = "15163,11709"
     };
 
     private static int Main(string[] args)
@@ -34,40 +33,41 @@ internal abstract class Solution : AocBase
     private sealed record Between(string A, string B);
     private union Instruction(Direct, Relative, Between);
     private record Location(string Name, Instruction Instruction);
-    private static readonly Dictionary<string, Vector2> ResolvedLocations = [];
+    private static Dictionary<string, Vector2> _resolvedLocations = [];
     
     private static Result PartOne(string input)
     {
+        _resolvedLocations = [];
         List<Location> locations = ParseInput(input);
         
         while (true) {
-            int previousCount = ResolvedLocations.Count;
+            int previousCount = _resolvedLocations.Count;
             foreach ((string name, Instruction instruction) in locations) {
-                if (ResolvedLocations.ContainsKey(name)) continue;
+                if (_resolvedLocations.ContainsKey(name)) continue;
 
                 switch (instruction) {
                     case Direct d:
-                        ResolvedLocations.Add(name, d.Coord);
+                        _resolvedLocations.Add(name, d.Coord);
                         break;
                     
                     case Relative r:
-                        if (ResolvedLocations.TryGetValue(r.From, out Vector2 loc ))
-                            ResolvedLocations.Add(name, loc + r.Offset);
+                        if (_resolvedLocations.TryGetValue(r.From, out Vector2 loc ))
+                            _resolvedLocations.Add(name, loc + r.Offset);
                         break;
                     case Between b:
-                        if (ResolvedLocations.TryGetValue(b.A, out Vector2 first) && ResolvedLocations.TryGetValue(b.B, out Vector2 second))
-                            ResolvedLocations.Add(name, (first + second) / 2);
+                        if (_resolvedLocations.TryGetValue(b.A, out Vector2 first) && _resolvedLocations.TryGetValue(b.B, out Vector2 second))
+                            _resolvedLocations.Add(name, (first + second) / 2);
                         break;
                     default:
                         throw new UnreachableException();
                 }
             }
 
-            if (ResolvedLocations.Count == previousCount)
+            if (_resolvedLocations.Count == previousCount)
                 break;
         }
         
-        Vector2 shovelLocation = ResolvedLocations["SHOVEL"];
+        Vector2 shovelLocation = _resolvedLocations["SHOVEL"];
         return $"{shovelLocation.X},{shovelLocation.Y}";
     }
 
@@ -75,7 +75,7 @@ internal abstract class Solution : AocBase
     {
         // don't run this for sample as no X available.
         // check for CS as this does exist for main input.txt
-        if (!ResolvedLocations.ContainsKey("CS")) return "No solution";
+        if (!_resolvedLocations.ContainsKey("CS")) return "No solution";
         
         List<Location> equations = ParseInput(input);
         var variables = equations
@@ -84,7 +84,7 @@ internal abstract class Solution : AocBase
                 Relative r => [loc.Name, r.From],
                 Between b => [loc.Name, b.A, b.B],
                 _ => throw new UnreachableException()
-            }).Where(name => !ResolvedLocations.ContainsKey(name))
+            }).Where(name => !_resolvedLocations.ContainsKey(name))
             .Distinct()
             .ToList();
 
@@ -93,7 +93,7 @@ internal abstract class Solution : AocBase
         Matrix matrix = new (rows, cols + 2);
 
         matrix.AddTerm = (row, name, coefficient) => {
-            if (ResolvedLocations.TryGetValue(name, out Vector2 point)) {
+            if (_resolvedLocations.TryGetValue(name, out Vector2 point)) {
                 matrix[row, cols] -= coefficient * (double)point.X;
                 matrix[row, cols + 1] -= coefficient * (double)point.Y;
             } else {
@@ -101,7 +101,7 @@ internal abstract class Solution : AocBase
             }
         };
 
-        for (int r = 0; r < rows; r++) {
+        for (var r = 0; r < rows; r++) {
             Location equation = equations[r];
 
             switch (equation.Instruction) {
@@ -130,8 +130,8 @@ internal abstract class Solution : AocBase
 
         int targetCol = variables.IndexOf("X");
         int targetRow = pivots.IndexOf(targetCol);
-        int x = (int)Math.Round(matrix[targetRow, cols]);
-        int y = (int)Math.Round(matrix[targetRow, cols + 1]);
+        var x = (int)Math.Round(matrix[targetRow, cols]);
+        var y = (int)Math.Round(matrix[targetRow, cols + 1]);
         
         return $"{x},{y}";
     }
@@ -141,7 +141,7 @@ internal abstract class Solution : AocBase
         List<int> pivots = [];
         int pivot = 0;
 
-        for (int c = 0; c < matrix.Cols - augmentedCols && pivot < matrix.Rows; c++) {
+        for (var c = 0; c < matrix.Cols - augmentedCols && pivot < matrix.Rows; c++) {
             int best = pivot;
 
             for (int r = pivot + 1; r < matrix.Rows; r++)
@@ -152,7 +152,7 @@ internal abstract class Solution : AocBase
             matrix.SwapRows(pivot, best);
             matrix.ScaleRow(pivot, 1 / matrix[pivot, c]);
 
-            for (int r = 0; r < matrix.Rows; r++) {
+            for (var r = 0; r < matrix.Rows; r++) {
                 if (r == pivot)
                     continue;
                 double factor = matrix[r, c];
@@ -166,7 +166,6 @@ internal abstract class Solution : AocBase
 
         return pivots;
     }
-
     
     private static List<Location> ParseInput(string input)
     {
